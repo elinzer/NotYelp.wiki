@@ -4,23 +4,24 @@ store = {
   businesses: {
     businessId: {
       businessData,
-      Images: {
-        ImageId: {
-          imageData,
-        }
-      },
-      Owner: {
-        ownerData,
-      },
+      reviewIds: [],
+      likeIds: [],
     }
   },
   reviews: {
     reviewId: {
       reviewData,
-      user: {
-        userData for who reviewed
-      },
     },
   },
+  users: {
+    userId:{
+      userData,
+    }
+  },
+  likes: {
+    likeId: {
+      likeData,
+    }
+  }
 }
 ```
