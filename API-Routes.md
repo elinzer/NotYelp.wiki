@@ -227,9 +227,92 @@ user's information.
 
 ### Get all Businesses of the Current User
 
+Returns all the Businesses created by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/businesses/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Businesses": [
+        {
+          "id": 1,
+          "userId": 1,
+          "businessId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "lat": 1234.45,
+          "lng": 678.90,
+          "open_hour": 05:00pm,
+          "close_hour": 11:00pm
+        }
+      ]
+    }
+    ```
+
 ### Get all Businesses
 
-### Get a Business by id
+
+### Get details of a Business by id
+
+Returns the details of a business specified by its id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/businesses/:businessId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+   ```json
+        {
+          "id": 1,
+          "userId": 1,
+          "businessId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "lat": 1234.45,
+          "lng": 678.90,
+          "open_hour": 05:00pm,
+          "close_hour": 11:00pm
+        }
+    ```
+* Error response: Couldn't find a Business with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business couldn't be found",
+      "statusCode": 404
+    }
+    ```
 
 ### Create a Business
 
