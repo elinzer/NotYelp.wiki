@@ -223,6 +223,8 @@ user's information.
       }
     }
     ```
+## BUSINESSES
+
 ## REVIEWS
 
 ### Get all Reviews of the Current User
