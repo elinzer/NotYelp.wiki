@@ -247,7 +247,6 @@ Returns all the Businesses created by the current user.
         {
           "id": 1,
           "userId": 1,
-          "businessId": 1,
           "name": "Pizza Planet",
           "description": "Established in 1989. Best pizza in town.",
           "url": "site url",
@@ -266,6 +265,41 @@ Returns all the Businesses created by the current user.
 
 ### Get all Businesses
 
+Returns all the businesses.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/businesses
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Businesses": [
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "lat": 1234.45,
+          "lng": 678.90,
+          "open_hour": 05:00pm,
+          "close_hour": 11:00pm
+        }
+      ]
+    }
+    ```
 
 ### Get details of a Business by id
 
@@ -287,7 +321,6 @@ Returns the details of a business specified by its id.
         {
           "id": 1,
           "userId": 1,
-          "businessId": 1,
           "name": "Pizza Planet",
           "description": "Established in 1989. Best pizza in town.",
           "url": "site url",
@@ -297,8 +330,8 @@ Returns the details of a business specified by its id.
           "zipcode": 60603,
           "lat": 1234.45,
           "lng": 678.90,
-          "open_hour": 05:00pm,
-          "close_hour": 11:00pm
+          "open_hour": 05:00PM,
+          "close_hour": 11:00PM
         }
     ```
 * Error response: Couldn't find a Business with the specified id
@@ -316,9 +349,200 @@ Returns the details of a business specified by its id.
 
 ### Create a Business
 
+Creates and returns a new business.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/businesses
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "userId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "open_hour": 05:00PM,
+          "close_hour": 11:00PM
+        }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "id": 1,
+          "userId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "lat": 1234.45,
+          "lng": 678.90,
+          "open_hour": 05:00PM,
+          "close_hour": 11:00PM
+        }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+          "name": "Name is required",
+          "phone": "Phone is required",
+          "state": "State is required",
+          "city": "City is required",
+          "zipcode": "Zip code is required",
+          "open_hour": "Opening hour is required",
+          "close_hour": "Closing hour is required"
+      }
+    }
+    ```
+
 ### Update a Business by id
 
+Updates and returns an existing business.
+
+* Require Authentication: true
+* Require proper authorization: Business must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/businesses/:businessId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "userId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "open_hour": 05:00PM,
+          "close_hour": 11:00PM
+        }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "lat": 1234.45,
+          "lng": 678.90,
+          "open_hour": 05:00PM,
+          "close_hour": 11:00PM
+        }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "name": "Name is required",
+          "phone": "Phone is required",
+          "state": "State is required",
+          "city": "City is required",
+          "zipcode": "Zip code is required",
+          "open_hour": "Opening hour is required",
+          "close_hour": "Closing hour is required"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Business with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
 ### Delete a Business by id
+
+Deletes an existing business.
+
+* Require Authentication: true
+* Require proper authorization: Business must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/businesses/:businessId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Business with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business couldn't be found",
+      "statusCode": 404
+    }
+    ```
 
 ## REVIEWS
 
