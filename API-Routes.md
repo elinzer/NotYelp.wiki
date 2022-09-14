@@ -225,6 +225,18 @@ user's information.
     ```
 ## BUSINESSES
 
+### Get all Businesses of the Current User
+
+### Get all Businesses
+
+### Get a Business by id
+
+### Create a Business
+
+### Update a Business by id
+
+### Delete a Business by id
+
 ## REVIEWS
 
 ### Get all Reviews of the Current User
