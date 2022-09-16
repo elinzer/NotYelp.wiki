@@ -56,6 +56,8 @@ NotYelp is inspired by Yelp, a site where users can post and read reviews for ea
 * Users are able to create only 1 review per spot.
 * Users are able to delete/edit their reviews.
 
-### Map
+### Likes
 
-* As a logged in or logged out user I want to see a map of eateries next to the eateries that are listed from my search.
+* As a logged in user I want to be able to 'like' (or 'dislike') a business.
+* As a logged in or logged out user I want to be able to see the likes (or dislikes) on a business.
+* As a logged in user I want to be able to remove a like or dislike from a business
