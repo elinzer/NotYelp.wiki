@@ -22,6 +22,11 @@ store = {
     likeId: {
       likeData,
     }
+  },
+  items: {
+    itemId: {
+      itemData
+    }
   }
 }
 ```
