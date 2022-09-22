@@ -19,7 +19,16 @@
 * (UPDATE/DELETE) Users are able to delete/edit their reviews. This is done under the My Reviews Profile Button
 
 ##Likes
-TODO
+* (CREATE) Users click on one of the three emoticon buttons on the business page to create a like.
+* (UPDATE) Users are able to change their liking of a business.
+* (DELETE) Users are able to unclick and remove their likes.
+
+##Search
+* (CREATE) Users are able to search by business name.
+* (READ) Users are able to see the results that they have searched.
+
+
+
 
 
 ##Search/Filter
