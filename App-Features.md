@@ -1,4 +1,4 @@
-# FerdaBnB Features
+# NotYelp's Features
 
 ## User Authentication
 * Users can Sign up to make an account
