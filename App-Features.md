@@ -26,14 +26,10 @@
 * (UPDATE) Users are able to change their liking of a business.
 * (DELETE) Users are able to unclick and remove their likes.
 
-## Search
+## Search / Filter
 
 * (CREATE) Users are able to search by business name.
 * (READ) Users are able to see the results that they have searched.
 
 
 
-
-
-##Search/Filter
-TODO
