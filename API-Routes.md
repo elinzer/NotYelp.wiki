@@ -60,8 +60,6 @@ Returns the information about the current user that is logged in.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith"
     }
@@ -152,8 +150,6 @@ user's information.
 
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith",
       "password": "secret password"
@@ -222,81 +218,343 @@ user's information.
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "firstName": "First Name is required",
-        "lastName": "Last Name is required",
         "email": "Invalid email",
         "username": "Username is required"
       }
     }
     ```
+## BUSINESSES
 
-## CLASSES
+### Get all Businesses of the Current User
 
-### Get all Classes of the Current User
+Returns all the Businesses created by the current user.
 
-Returns all the Classes created by the current user.
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/businesses/current
+  * Body: none
 
-- Require Authentication: true
-- Request
-
-  - Method: GET
-  - URL: /api/classes/current
-  - Body: none
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
     ```json
     {
-      "class_ids": [...]
-    }
-    ```
-
-### Get all Classes
-
-Returns all the classes.
-
-- Require Authentication: false
-- Request
-
-  - Method: GET
-  - URL: /api/classes
-  - Body: none
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "Classes": [
+      "Businesses": [
         {
           "id": 1,
           "userId": 1,
-          "name": "Demo Class",
-          "description": "Demo Description",
-          "deck_ids": [...]
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "lat": 1234.45,
+          "lng": 678.90,
+          "open_hour": 05:00pm,
+          "close_hour": 11:00pm
         }
       ]
     }
     ```
 
-### Get details of a Class by id
+### Get all Businesses
 
-Returns the details of a class specified by its id.
+Returns all the businesses.
 
-- Require Authentication: false
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/businesses
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Businesses": [
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "lat": 1234.45,
+          "lng": 678.90,
+          "open_hour": 05:00pm,
+          "close_hour": 11:00pm
+        }
+      ]
+    }
+    ```
+
+### Get details of a Business by id
+
+Returns the details of a business specified by its id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/businesses/:businessId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+   ```json
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "lat": 1234.45,
+          "lng": 678.90,
+          "open_hour": 05:00PM,
+          "close_hour": 11:00PM
+        }
+    ```
+* Error response: Couldn't find a Business with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a Business
+
+Creates and returns a new business.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/businesses
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "userId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "open_hour": 05:00PM,
+          "close_hour": 11:00PM
+        }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "id": 1,
+          "userId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "lat": 1234.45,
+          "lng": 678.90,
+          "open_hour": 05:00PM,
+          "close_hour": 11:00PM
+        }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+          "name": "Name is required",
+          "phone": "Phone is required",
+          "state": "State is required",
+          "city": "City is required",
+          "zipcode": "Zip code is required",
+          "open_hour": "Opening hour is required",
+          "close_hour": "Closing hour is required"
+      }
+    }
+    ```
+
+### Update a Business by id
+
+Updates and returns an existing business.
+
+* Require Authentication: true
+* Require proper authorization: Business must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/businesses/:businessId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "userId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "open_hour": 05:00PM,
+          "close_hour": 11:00PM
+        }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "Pizza Planet",
+          "description": "Established in 1989. Best pizza in town.",
+          "url": "site url",
+          "phone": 1234567890,
+          "state": "IL",
+          "city": "Chicago",
+          "zipcode": 60603,
+          "lat": 1234.45,
+          "lng": 678.90,
+          "open_hour": 05:00PM,
+          "close_hour": 11:00PM
+        }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "name": "Name is required",
+          "phone": "Phone is required",
+          "state": "State is required",
+          "city": "City is required",
+          "zipcode": "Zip code is required",
+          "open_hour": "Opening hour is required",
+          "close_hour": "Closing hour is required"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Business with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Business by id
+
+Deletes an existing business.
+
+* Require Authentication: true
+* Require proper authorization: Business must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/businesses/:businessId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Business with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## REVIEWS
+
+### Get all Reviews of the Current User
+
+Returns all the reviews written by the current user.
+
+- Require Authentication: true
 - Request
 
   - Method: GET
-  - URL: /api/classes/:classId
+  - URL: /api/reviews/current
   - Body: none
 
 - Successful Response
@@ -306,17 +564,93 @@ Returns the details of a class specified by its id.
     - Content-Type: application/json
   - Body:
 
-  ```json
-      {
-        "id": 1,
-        "userId": 1,
-        "name": "Demo Class",
-        "description": "Demo Description",
-        "deck_ids": [...]
-      }
-  ```
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "businessId": 1,
+          "review": "This was an awesome spot!",
+          "stars": 5,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "User": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "Business": {
+            "id": 1,
+            "ownerId": 1,
+            "address": "123 Disney Lane",
+            "city": "San Francisco",
+            "state": "California",
+            "country": "United States of America",
+            "lat": 37.7645358,
+            "lng": -122.4730327,
+            "name": "App Academy",
+            "price": 123
+          },
+          "Images": [
+            {
+              "id": 1,
+              "imageableId": 1,
+              "url": "image url"
+            }
+          ]
+        }
+      ]
+    }
+    ```
 
-- Error response: Couldn't find a Class with the specified id
+### Get all Reviews by a Business's id
+
+Returns all the reviews that belong to a business specified by id.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/business/:businessId/reviews
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "businessId": 1,
+          "review": "This was an awesome spot!",
+          "stars": 5,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "User": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "Images": [
+            {
+              "id": 1,
+              "imageableId": 1,
+              "url": "image url"
+            }
+          ]
+        }
+      ]
+    }
+    ```
+
+- Error response: Couldn't find a Business with the specified id
 
   - Status Code: 404
   - Headers:
@@ -325,30 +659,29 @@ Returns the details of a class specified by its id.
 
     ```json
     {
-      "message": "Class couldn't be found",
+      "message": "Spot couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Create a Class
+### Create a Review for a Business based on the Business's id
 
-Creates and returns a new class.
+Create and return a new review for a spot specified by id.
 
 - Require Authentication: true
 - Request
 
   - Method: POST
-  - URL: /api/classes
+  - URL: /api/business/:spotId/reviews
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
-        {
-          "userId": 1,
-          "name": "Demo Class",
-          "description": "Demo Description"
-        }
+    {
+      "review": "This was an awesome spot!",
+      "stars": 5
+    }
     ```
 
 - Successful Response
@@ -359,15 +692,18 @@ Creates and returns a new class.
   - Body:
 
     ```json
-      {
-          "id": 1,
-          "userId": 1,
-          "name": "Demo Class",
-          "description": "Demo Description"
-      }
+    {
+      "id": 1,
+      "userId": 1,
+      "businessId": 1,
+      "review": "This was an awesome spot!",
+      "stars": 5,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
     ```
 
-- Error Response: Body validation error
+- Error Response: Body validation errors
 
   - Status Code: 400
   - Headers:
@@ -376,34 +712,61 @@ Creates and returns a new class.
 
     ```json
     {
-      "message": "Validation Error",
+      "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "name": "Name is required",
-        "description": "Description is required"
+        "review": "Review text is required",
+        "stars": "Stars must be an integer from 1 to 5"
       }
     }
     ```
 
-### Update a Class by id
+- Error response: Couldn't find a Business with the specified id
 
-Updates and returns an existing class.
-
-- Require Authentication: true
-- Require proper authorization: Class must belong to the current user
-- Request
-
-  - Method: PUT
-  - URL: /api/classes/:classId
+  - Status Code: 404
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-          "userId": 1,
-          "name": "Demo Class",
-          "description": "Demo Description",
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+- Error response: Review from the current user already exists for the Business
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "User already has a review for this business",
+      "statusCode": 403
+    }
+    ```
+
+### Add an Image to a Review based on the Review's id
+
+Create and return a new image for a review specified by id.
+
+- Require Authentication: true
+- Require proper authorization: Review must belong to the current user
+- Request
+
+  - Method: POST
+  - URL: /api/reviews/:reviewId/images
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "url": "image url",
+      "previewImage": false/true
     }
     ```
 
@@ -415,33 +778,14 @@ Updates and returns an existing class.
   - Body:
 
     ```json
-        {
-          "id": 1,
-          "userId": 1,
-          "name": "Demo Class",
-          "description": "Demo Description"
-        }
-    ```
-
-- Error Response: Body validation error
-
-  - Status Code: 400
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
     {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "name": "Name is required",
-        "description": "Description is required"
-      }
+      "id": 1,
+      "imageableId": 1,
+      "url": "image url"
     }
     ```
 
-- Error response: Couldn't find a Class with the specified id
+- Error response: Couldn't find a Review with the specified id
 
   - Status Code: 404
   - Headers:
@@ -450,21 +794,108 @@ Updates and returns an existing class.
 
     ```json
     {
-      "message": "Class couldn't be found",
+      "message": "Review couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Delete a Class by id
+- Error response: Cannot add any more images because there is a maximum of 10
+  images per resource
 
-Deletes an existing class.
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Maximum number of images for this resource was reached",
+      "statusCode": 403
+    }
+    ```
+
+### Edit a Review
+
+Update and return an existing review.
 
 - Require Authentication: true
-- Require proper authorization: Class must belong to the current user
+- Require proper authorization: Review must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/reviews/:reviewId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "review": "This was an awesome spot!",
+      "stars": 5
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "businessId": 1,
+      "review": "This was an awesome spot!",
+      "stars": 5,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+- Error Response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "review": "Review text is required",
+        "stars": "Stars must be an integer from 1 to 5"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Review with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Review
+
+Delete an existing review.
+
+- Require Authentication: true
+- Require proper authorization: Review must belong to the current user
 - Request
 
   - Method: DELETE
-  - URL: /api/classes/:classId
+  - URL: /api/reviews/:reviewId
   - Body: none
 
 - Successful Response
@@ -481,7 +912,7 @@ Deletes an existing class.
     }
     ```
 
-- Error response: Couldn't find a Class with the specified id
+- Error response: Couldn't find a Review with the specified id
 
   - Status Code: 404
   - Headers:
@@ -490,7 +921,7 @@ Deletes an existing class.
 
     ```json
     {
-      "message": "Class couldn't be found",
+      "message": "Review couldn't be found",
       "statusCode": 404
     }
     ```
